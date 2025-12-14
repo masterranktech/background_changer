@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BgI Random</title>
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background-size: cover;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+        }
+
+        .container {
+            width: 100%;
+            text-align: center;
+            position: absolute;
+            bottom: 2%;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container:hover .controls {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .controls {
+            transform: translateY(-10%);
+            opacity: 0;
+            width: 95%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            border: 2px solid rgba(128, 128, 128, 0.331);
+            transition: 300ms;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        .buttons button {
+            font-weight: bold;
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            background-color: #fff;
+            color: #222222;
+            font-size: 14px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .buttons button:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .stl {
+            padding: 10px 35px;
+            border: none;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .stl:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            /* background-color: #222222; */
+            color: #fff;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="controls">
+            <div class="buttons">
+                <button id="0" onclick="picbtn0()">0</button>
+                <button id="1" onclick="picbtn1()">1</button>
+                <button id="2" onclick="picbtn2()">2</button>
+                <button id="3" onclick="picbtn3()">3</button>
+                <button id="4" onclick="picbtn4()">4</button>
+                <button id="5" onclick="picbtn5()">5</button>
+                <button id="6" onclick="picbtn6()">6</button>
+                <button id="7" onclick="picbtn7()">7</button>
+                <button id="8" onclick="picbtn8()">8</button>
+                <button id="9" onclick="picbtn9()">9</button>
+                <button id="10" onclick="picbtn10()">10</button>
+                <button id="11" onclick="picbtn11()">11</button>
+                <button id="12" onclick="picbtn12()">12</button>
+                <button id="13" onclick="picbtn13()">13</button>
+                <button id="14" onclick="picbtn14()">14</button>
+            </div>
+            <button class="stl" onclick="randomImage()">Random</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
