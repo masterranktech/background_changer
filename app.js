@@ -1,69 +1,83 @@
-function randomImage() {
-    let num = Math.floor(Math.random() * 15)
-    document.body.style.backgroundImage = `url(imgs/${num}.jpg)`
-    let picname = document.getElementById(`${num}`)
-    for (let i = 0; i < 15; i++) {
-        let btnWhite = document.getElementById(`${i}`)
-        btnWhite.style.background = 'white'
-        btnWhite.style.color = '#222222'
+// 1. Configuration
+const TOTAL_IMAGES = 15; // easily scalable from 0 to N
+let currentIndex = -1;
+
+// 2. DOM Elements
+const bgStage = document.getElementById("bgStage");
+const buttonContainer = document.getElementById("buttonContainer");
+const randomBtn = document.getElementById("randomBtn");
+
+// 3. Generate Buttons Programmatically
+function buildButtons() {
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i < TOTAL_IMAGES; i++) {
+        const btn = document.createElement("button");
+        btn.className = "num-btn";
+        btn.textContent = i;
+        btn.dataset.index = i;
+        btn.setAttribute("aria-label", `Switch to wallpaper ${i}`);
+        fragment.appendChild(btn);
     }
-    picname.style.background = '#222222'
-    picname.style.color = 'white'
+
+    buttonContainer.appendChild(fragment);
 }
-function picSelector(nme) {
-    document.body.style.backgroundImage = `url(imgs/${nme}.jpg)`
-    for (let i = 0; i < 15; i++) {
-        let btnWhite = document.getElementById(`${i}`)
-        btnWhite.style.background = 'white'
-        btnWhite.style.color = '#222222'
-    }
-    picname = document.getElementById(`${nme}`)
-    picname.style.background = '#222222'
-    picname.style.color = 'white'
+
+// 4. Update Background & Active Button State
+function setWallpaper(index) {
+    if (index === currentIndex) return;
+    currentIndex = index;
+
+    // Apply new background image
+    bgStage.style.backgroundImage = `url('imgs/${index}.jpg')`;
+
+    // Toggle active class
+    const allBtns = buttonContainer.querySelectorAll(".num-btn");
+    allBtns.forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.index) === index);
+    });
 }
-function picbtn0() {
-    picSelector(0)
+
+// 5. Select a Random Non-Repeating Wallpaper
+function setRandomWallpaper() {
+    let nextIndex;
+    do {
+        nextIndex = Math.floor(Math.random() * TOTAL_IMAGES);
+    } while (nextIndex === currentIndex && TOTAL_IMAGES > 1);
+
+    setWallpaper(nextIndex);
 }
-function picbtn1() {
-    picSelector(1)
+
+// 6. Event Listeners
+function setupEvents() {
+    // Event Delegation for numbered buttons
+    buttonContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest(".num-btn");
+        if (!btn) return;
+        setWallpaper(Number(btn.dataset.index));
+    });
+
+    // Random button click
+    randomBtn.addEventListener("click", setRandomWallpaper);
+
+    // Optional keyboard navigation (Left/Right arrows, Space for random)
+    window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+            setWallpaper((currentIndex + 1) % TOTAL_IMAGES);
+        } else if (e.key === "ArrowLeft") {
+            setWallpaper((currentIndex - 1 + TOTAL_IMAGES) % TOTAL_IMAGES);
+        } else if (e.code === "Space") {
+            e.preventDefault();
+            setRandomWallpaper();
+        }
+    });
 }
-function picbtn2() {
-    picSelector(2)
+
+// 7. Initialize
+function init() {
+    buildButtons();
+    setupEvents();
+    setRandomWallpaper();
 }
-function picbtn3() {
-    picSelector(3)
-}
-function picbtn4() {
-    picSelector(4)
-}
-function picbtn5() {
-    picSelector(5)
-}
-function picbtn6() {
-    picSelector(6)
-}
-function picbtn7() {
-    picSelector(7)
-}
-function picbtn8() {
-    picSelector(8)
-}
-function picbtn9() {
-    picSelector(9)
-}
-function picbtn10() {
-    picSelector(10)
-}
-function picbtn11() {
-    picSelector(11)
-}
-function picbtn12() {
-    picSelector(12)
-}
-function picbtn13() {
-    picSelector(13)
-}
-function picbtn14() {
-    picSelector(14)
-}
-randomImage()
+
+init();
